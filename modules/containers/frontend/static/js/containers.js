@@ -201,13 +201,15 @@ async function loadApps() {
         ? ` <a class="btn btn-secondary btn-sm" target="_blank" rel="noopener"
              href="http://${esc(location.hostname)}:${esc(a.web_port)}/">Open</a>` : ''}</td>
       <td class="font-mono text-sm">${esc(a.ports)}</td>
-      <td class="advanced-only" style="white-space:nowrap;text-align:right">
+      <td style="white-space:nowrap;text-align:right">
+        <span class="advanced-only">
         <button class="btn btn-secondary btn-sm" data-app="${n}" data-action="logs">Logs</button>
         ${a.state === 'up'
           ? `<button class="btn btn-secondary btn-sm" data-app="${n}" data-action="down">Stop</button>`
           : `<button class="btn btn-secondary btn-sm" data-app="${n}" data-action="up">Start</button>`}
         <button class="btn btn-secondary btn-sm" data-app="${n}" data-action="update">Update</button>
         <button class="btn btn-secondary btn-sm" data-app="${n}" data-action="edit">Edit</button>
+        </span>
         <button class="btn btn-secondary btn-sm" data-app="${n}" data-action="remove">Remove</button>
       </td>
     </tr>`;
