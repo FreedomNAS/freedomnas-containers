@@ -1,7 +1,7 @@
 # Maintainer: FreedomNAS Team <dev@freedomnas.io>
 pkgbase=freedomnas-module-containers
 pkgname=(freedomnas-module-containers freedomnas-module-containers-openrc freedomnas-module-containers-dinit freedomnas-module-containers-runit)
-pkgver=0.1.0
+pkgver=1.0.0
 pkgrel=1
 pkgdesc="Containers for FreedomNAS: Docker on its own ZFS datasets"
 arch=('any')

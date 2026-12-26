@@ -1,7 +1,7 @@
 {
   "id": "containers",
   "name": "Containers",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "community",
   "description": "Docker on Linux, AppJail on FreeBSD, with containers and images on ZFS datasets of a chosen pool",
   "entry_point": "module:ContainersModule",

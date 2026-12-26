@@ -1,3 +1,12 @@
+freedomnas-module-containers (1.0.0-1) unstable; urgency=medium
+
+  * First stable release, with FreedomNAS 1.0.0
+  * Pool choice and app removal in Assisted
+  * The module's directory goes with the package
+  * Names escaped in the confirmation dialogs
+
+ -- FreedomNAS Team <dev@freedomnas.io>  Sat, 26 Dec 2026 23:00:00 +0000
+
 freedomnas-module-containers (0.1.0-1) unstable; urgency=medium
 
   * Docker runtime installed and set up from the WebUI, with its data
