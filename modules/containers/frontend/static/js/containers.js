@@ -512,7 +512,7 @@ async function onAppAction(e) {
     document.getElementById('f-app-destroy').checked = false;
     return openModal('modal-app-remove');
   }
-  if (action === 'down' && !await confirm('Stop app', `Stop ${name}? Its containers are removed; its data stays.`, 'Stop')) return;
+  if (action === 'down' && !await confirm('Stop app', `Stop ${esc(name)}? Its containers are removed; its data stays.`, 'Stop')) return;
   setLoading(btn, true, '…');
   try {
     await apiJSON('POST', `/api/containers/apps/${encodeURIComponent(name)}/${action}`);
@@ -526,7 +526,7 @@ async function onAppAction(e) {
 async function removeApp() {
   const name = _removing;
   const destroy = document.getElementById('f-app-destroy').checked;
-  if (destroy && !await confirm('Destroy data', `Destroy the dataset of ${name} with everything in it? This cannot be undone.`, 'Destroy')) return;
+  if (destroy && !await confirm('Destroy data', `Destroy the dataset of ${esc(name)} with everything in it? This cannot be undone.`, 'Destroy')) return;
   const btn = document.getElementById('btn-app-remove');
   setLoading(btn, true, 'Removing…');
   try {
@@ -583,9 +583,9 @@ async function onContainerAction(e) {
   const action = btn.dataset.action;
   if (action === 'logs') return showLogs('container', name);
   const c = _containers.find(x => x.name === name) || {};
-  if (action === 'stop' && !await confirm('Stop container', `Stop ${name}? What it serves stops until it is started again.`, 'Stop')) return;
+  if (action === 'stop' && !await confirm('Stop container', `Stop ${esc(name)}? What it serves stops until it is started again.`, 'Stop')) return;
   if (action === 'remove' && !await confirm('Remove container',
-      `Remove ${name}?${c.state === 'running' ? ' It is running and will be stopped.' : ''} Its named volumes are kept.`, 'Remove')) return;
+      `Remove ${esc(name)}?${c.state === 'running' ? ' It is running and will be stopped.' : ''} Its named volumes are kept.`, 'Remove')) return;
   setLoading(btn, true, '…');
   try {
     if (action === 'remove') {
@@ -639,7 +639,7 @@ async function onImageAction(e) {
   const btn = e.target.closest('button[data-image]');
   if (!btn) return;
   const image = btn.dataset.image;
-  if (!await confirm('Remove image', `Remove ${image}? It is downloaded again when a container needs it.`, 'Remove')) return;
+  if (!await confirm('Remove image', `Remove ${esc(image)}? It is downloaded again when a container needs it.`, 'Remove')) return;
   setLoading(btn, true, '…');
   try {
     await apiJSON('DELETE', `/api/containers/images/${encodeURIComponent(image)}`);
